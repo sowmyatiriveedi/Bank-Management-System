@@ -7,19 +7,14 @@ public class Bank {
     long accountNumber;
     String accountType;
     double balance;
-    double amount;
-    double am;
 
-    public Bank(String bankName, int userId, String userName, long accountNumber, String accountType, double balance,
-            double amount, double am) {
+    public Bank(String bankName, int userId, String userName, long accountNumber, String accountType, double balance) {
         this.bankName = bankName;
         this.userId = userId;
         this.userName = userName;
         this.accountNumber = accountNumber;
         this.accountType = accountType;
         this.balance = balance;
-        this.amount = amount;
-        this.am = am;
     }
 
     void displayBankDetails() {
@@ -68,6 +63,20 @@ public class Bank {
 
     double checkBalance() {
         return balance;
+    }
+
+    boolean matchAccountNumber(long searchAccountNumber) {
+        if (this.accountNumber == searchAccountNumber) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    void displayCompleteDetails() {
+        displayBankDetails();
+        displayUserDetails();
+        displayAccountDetails();
     }
 
 }
